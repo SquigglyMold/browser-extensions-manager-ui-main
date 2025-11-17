@@ -1,0 +1,333 @@
+    body{
+        /* background-color: hsl(227, 75%, 14%); */
+    margin-left: 100px;
+
+    }
+
+
+   span.for-heading {
+        
+        display: flex;
+        justify-content: left; 
+         
+
+    }
+
+
+
+    .filter-btn ,.first-button{ 
+        display: flex;
+        justify-content: flex-end;    
+        align-items: center;
+        gap: 10px;
+         cursor: pointer;
+         border-style: solid  ;
+        border-radius: 10px;
+        
+        color: hsl(226, 25%, 17%);
+
+            padding : 8px 8px;
+
+    }
+
+  .filter-btns {
+    display: flex;
+    justify-content: space-between;    
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+    #extensions-container{
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 20px;
+
+    }
+
+    .extension-card {
+        background-color: hsl(0, 0%, 100%);
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 50px;
+        width: 250px;
+        height: 200;
+        text-align: left;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 2px solid transparent; /* Default border */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: center;
+        gap: 10px;
+        
+    }
+
+    .extension-card.active {
+        border-color: hsl(231, 69%, 60%); /* Border color for active extensions */
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+        transform: translateY(-5px);
+    }
+
+   .extension-logo{
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+   
+    border-radius: 8px;
+    
+
+   }
+
+   .extension-card-content {
+  display: flex;
+  flex-direction: column;      /* Stack heading and paragraph vertically */
+  align-items: flex-start;     /* Left-align the text */
+}
+
+.extension-card h3,
+.extension-card p {
+  margin: 0 0 8px 0;          /* Space between heading and paragraph */
+  text-align: left;            /* Ensure text is left-aligned */
+}
+
+
+
+:root{
+  --bg: #ffffff;
+  --page-bg: #f5f7fb;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: hsl(3, 77%, 44%);
+  --shadow: 0 4px 10px rgba(2,6,23,0.06);
+}
+
+[data-theme="dark"]{
+  --bg: hsl(227,75%,14%);
+  --page-bg: hsl(228,40%,10%);
+  --card-bg: hsl(228,40%,12%);
+  --text: hsl(226,11%,90%);
+  --muted: hsl(226,11%,70%);
+  --accent: hsl(3, 77%, 44%);
+  --shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+
+/* Page layout */
+html,body{height:100%;}
+body{
+  margin: 24px 24px;             /* remove large left margin, use balanced spacing */
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  transition: background .2s,color .2s;
+}
+
+/* Header */
+.heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:20px;
+}
+.head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  box-sizing:border-box;
+  font-size:20px;
+  font-weight:700;
+  color:var(--text);
+  padding:10px 14px;
+  border: 3px solid rgba(255,0,0,0.65);
+  border-radius:6px;
+  background: transparent;
+}
+
+/* small inline theme button placed inside .head */
+.theme-inline{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size:18px;
+  line-height:1;
+  padding:6px 8px;
+  border-radius:6px;
+}
+.theme-inline:focus{ outline: 3px solid rgba(99,102,241,0.14); outline-offset:4px; }
+
+.filter-btns{ display:flex; justify-content:space-between; gap:10px; align-items:center; width:100%; }
+  .filter-left{ display:flex; align-items:center; }
+  .filter-right{ display:flex; align-items:center; gap:10px; }
+.filter-btn, .first-button{
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 8px 12px;
+  border-radius:10px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.filter-btn:hover{ border-color: rgba(0,0,0,0.08); }
+.filter-btn:first-of-type{ background: var(--accent); color:#fff; border: none; }
+
+/* visual state for selected filter */
+.filter-btn.filter-selected{ background: var(--accent); color:#fff; border: none; }
+
+/* Container for cards */
+#extensions-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  align-items:flex-start;
+}
+
+/* Card layout: logo left, text right */
+.extension-card{
+  display:flex;
+  flex-direction:row;
+  gap:16px;
+  align-items:center;
+  background: var(--card-bg);
+  border-radius:12px;
+  box-shadow: var(--shadow);
+  padding:16px;
+  width: 360px;
+  min-height: 88px;
+  border: 2px solid transparent;
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+
+/* active card highlighting */
+.extension-card.active{
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(36, 70, 160, 0.12);
+}
+
+/* Logo */
+.extension-logo{
+  width:64px;
+  height:64px;
+  border-radius:8px;
+  background: #fff;
+  object-fit:contain;
+  flex-shrink:0;
+}
+
+/* Text column */
+.extension-card-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:8px;
+  flex:1;
+}
+.extension-card h3{
+  margin:0;
+  font-size:16px;
+  font-weight:600;
+  color:var(--text);
+}
+.extension-card p{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* Actions (right & left corners of card) */
+/* ensure card has room for action buttons at the bottom */
+.extension-card{ position:relative; padding-bottom:56px; }
+.card-actions{
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+/* Remove button (bottom-left) */
+.remove-btn{
+  background: transparent;
+  /* subtle muted border to match the description styling */
+  border: 1px solid rgba(107,114,128,0.12);
+  color: var(--muted); /* match .extension-card p */
+  padding: 6px 14px; /* wider so the pill looks balanced */
+  border-radius: 999px; /* make it an oval/pill */
+  cursor: pointer;
+  font-size:13px; /* same as description */
+  font-family: inherit;
+  font-weight: 400;
+  transition: background .15s, border-color .15s, color .12s, transform .12s;
+}
+.remove-btn:hover{
+  border-color: hsl(0, 85%, 55%); /* vivid red border on hover */
+  background: rgba(255,69,58,0.06); /* subtle red tint */
+  color: hsl(0, 70%, 35%); /* slightly darker red text on hover */
+  transform: translateY(-1px);
+}
+.remove-btn:active{ transform: translateY(0); }
+
+/* Toggle control (bottom-right) */
+.toggle-control{ display:flex; align-items:center; gap:12px; }
+.toggle-label{ font-size:13px; color:var(--muted); }
+.toggle-btn{
+  --size: 34px; /* track height */
+  --thumb: 18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  border-radius:999px;
+}
+.toggle-track{
+  display:inline-block;
+  width:48px;
+  height:var(--size);
+  background: hsl(210, 16%, 90%);
+  border-radius:999px;
+  position:relative;
+  transition: background .18s, box-shadow .18s;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+}
+.toggle-thumb{
+  position:absolute;
+  left:6px;
+  top:50%;
+  transform:translateY(-50%);
+  width:var(--thumb);
+  height:var(--thumb);
+  background: #fff;
+  border-radius:50%;
+  box-shadow: 0 2px 6px rgba(16,24,40,0.12);
+  transition: left .18s, transform .18s;
+}
+.toggle-btn.is-on .toggle-track{ background: var(--accent); box-shadow: 0 6px 14px rgba(59,30,30,0.12); }
+.toggle-btn.is-on .toggle-thumb{ left: calc(100% - 6px - var(--thumb)); }
+.toggle-btn:focus{ outline: 3px solid rgba(99,102,241,0.14); outline-offset: 4px; border-radius:999px; }
+
+/* visual for marked-for-removal */
+.marked-for-removal{
+  opacity:0.75;
+  border-color: rgba(255,0,0,0.18);
+}
+
+/* Small responsive tweaks */
+@media (max-width:420px){
+  #extensions-container{ justify-content:center; }
+  .extension-card{ width:100%; padding:12px; }
+  body{ margin:12px; }
+}
